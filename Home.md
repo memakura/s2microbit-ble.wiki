@@ -1,1 +1,1 @@
-s2microbit-ble を使って Scratch 2 でプログラムを作るコツを集めました。
+s2microbit-ble を使って Scratch 2 でプログラムを作るヒントを紹介します。
