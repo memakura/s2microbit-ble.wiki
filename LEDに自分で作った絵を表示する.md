@@ -17,7 +17,7 @@
 
 画像であらわすと、下のようになります。
 
-![display_pattern-microbit1](display_pattern-microbit1.png)
+![display_pattern-microbit1](images/display_pattern-microbit1.png)
 
 つまりこのブロックの 1 や 0 を変更すれば、自分で絵を作れます。
 
@@ -31,21 +31,21 @@
 
 データから **[リストを作る]** を選びます。
 
-![create_list_1](create_list_1.png)
-![create_list_2](create_list_2.png)
+![create_list_1](images/create_list_1.png)
+![create_list_2](images/create_list_2.png)
 
 表示されたリストの左下にある「＋」マークを5回押します。押しすぎたら「×」マークで消せます。
 
-![create_list_3](create_list_3.png)
-![create_list_4](create_list_4.png)
+![create_list_3](images/create_list_3.png)
+![create_list_4](images/create_list_4.png)
 
 考えたドット絵のうち、点灯させる場所は1、消灯させる場所は0としてリストに数字を入れます。
 
-![create_list_5](create_list_5.png)
+![create_list_5](images/create_list_5.png)
 
 作ったリストを「パターン (...) を表示する」ブロックの数字のところに入れます。
 
-![display_pattern-list_1](display_pattern-list_1.png)
+![display_pattern-list_1](images/display_pattern-list_1.png)
 
 # リストをファイルに保存する
 
@@ -62,13 +62,13 @@ p1 と p2 を切り替えながら表示すればアニメーションができ�
 リストのリストを使うと、枚数がふえてもアニメーションのプログラムがすっきりします。
 ここでは例として plist という名前のリストを作成しておきます。
 
-![add_p1_to_list](add_p1_to_list.png)
+![add_p1_to_list](images/add_p1_to_list.png)
 
 のように「データ」にあるブロックを組み合わせ、このブロックをアニメーションにつかう枚数分の回数だけクリックします。
 するとリストがリストに追加されていきます。実際には25個の数字の列（数字が5個ずつスペースで区切られたもの）が複数入ったリストができあがります。これを順に表示することでアニメーションを表示させます。
 
-![list-of-list](list-of-list.png)
-![display_list-of-list](display_list-of-list.png)
+![list-of-list](images/list-of-list.png)
+![display_list-of-list](images/display_list-of-list.png)
 
 リストのリストもテキストファイルに保存したり、テキストファイルで編集しておいて読み込むことができます。
 

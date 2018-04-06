@@ -1,4 +1,4 @@
-s2microbit-ble を使って Scratch 2 でプログラムを作るヒントを紹介します。
+# s2microbit-ble を使って Scratch 2 でプログラムを作るヒントを紹介します。
 
 右のメニューから選んでください。
 
@@ -8,5 +8,5 @@ s2microbit-ble を使って Scratch 2 でプログラムを作るヒントを紹
 - micro:bit（チェックマーク）
 - s2microbit-ble（いろいろ subscribedされたメッセージ）
 
-![connection-complete-scratch2](connection-complete-scratch2.png)
-![connection-complete-microbit](connection-complete-microbit.png)
+![connection-complete-scratch2](images/connection-complete-scratch2.png)
+![connection-complete-microbit](images/connection-complete-microbit.png)
