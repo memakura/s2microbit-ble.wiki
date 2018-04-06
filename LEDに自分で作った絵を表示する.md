@@ -36,6 +36,7 @@
 
 作ったリストを「パターン (...) を表示する」ブロックの数字のところに入れます。
 
+![pattern-list_1](images/pattern-list_1.png)
 ![display_pattern-list_1](images/display_pattern-list_1.png)
 
 これで数字をそのまま並べるよりすっきりしました。
