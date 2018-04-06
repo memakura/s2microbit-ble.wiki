@@ -9,4 +9,7 @@
 - s2microbit-ble（いろいろ subscribedされたメッセージ）
 
 ![connection-complete-scratch2](images/connection-complete-scratch2.png)
-![connection-complete-microbit](images/connection-complete-microbit.png)
+
+<img alt="connection-complete-microbit" src="images/connection-complete-microbit.png" width="500">
+
+![connection-complete-s2microbit-ble](images/connection-complete-s2microbit-ble.png)
