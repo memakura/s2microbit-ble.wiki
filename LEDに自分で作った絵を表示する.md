@@ -28,16 +28,16 @@
 
 表示されたリストの左下にある「＋」マークを5回押します。押しすぎたら「×」マークで消せます。
 
-<img alt="create_list_3" src="images/create_list_3.png" vertical-align="center"> ==> 
-<img alt="create_list_4" src="images/create_list_4.png" vertical-align="center"> ==> 
-<img alt="create_list_5" src="images/create_list_5.png" vertical-align="center">
+<img alt="create_list_3" src="images/create_list_3.png" vertical-align="middle"> ==> 
+<img alt="create_list_4" src="images/create_list_4.png" vertical-align="middle"> ==> 
+<img alt="create_list_5" src="images/create_list_5.png" vertical-align="middle">
 
 考えたドット絵を基に、点灯させる場所は1、消灯させる場所は0としてリストに数字を入れます。
 
 作ったリストを「パターン (...) を表示する」ブロックの数字のところに入れます。
 
-<img alt="pattern-list_1" src="images/pattern-list_1.png" vertical-align="center"> ==>
-<img alt="display_pattern-list_1" src="images/display_pattern-list_1.png" vertical-align="center">
+<img alt="pattern-list_1" src="images/pattern-list_1.png" vertical-align="middle"> ==>
+<img alt="display_pattern-list_1" src="images/display_pattern-list_1.png" vertical-align="middle">
 
 これで数字をそのまま並べるよりすっきりしました。
 
@@ -48,7 +48,7 @@
 - 逆にテキストファイルで編集したものを読み込むこともできます。
 - 以下のような形式で保存されます。
 
-```p1.txt
+```
 11001
 01111
 01110
@@ -78,7 +78,7 @@
 
 リストのリストもテキストファイルに保存したり、テキストファイルで編集しておいて読み込むことができます。以下のような形式になります。
 
-```plist.txt
+```
 00011 00000 00000 00000 00000
 00011 00011 00000 00000 00000
 00000 00011 00011 00000 00000
