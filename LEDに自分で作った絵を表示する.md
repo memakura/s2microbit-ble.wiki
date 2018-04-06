@@ -37,7 +37,7 @@
 作ったリストを「パターン (...) を表示する」ブロックの数字のところに入れます。
 
 <img alt="pattern-list_1" src="images/pattern-list_1.png" vertical-align="center"> ==>
-<img alt="display_pattern-list_1" src=images/display_pattern-list_1.png" vertical-align="center">
+<img alt="display_pattern-list_1" src="images/display_pattern-list_1.png" vertical-align="center">
 
 これで数字をそのまま並べるよりすっきりしました。
 
@@ -78,7 +78,7 @@
 
 リストのリストもテキストファイルに保存したり、テキストファイルで編集しておいて読み込むことができます。以下のような形式になります。
 
-```p1.txt
+```plist.txt
 00011 00000 00000 00000 00000
 00011 00011 00000 00000 00000
 00000 00011 00011 00000 00000
