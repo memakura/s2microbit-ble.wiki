@@ -9,7 +9,7 @@
 
 画像であらわすと、下のようになります。
 
-![display_pattern-microbit1](images/display_pattern-microbit1.png)
+<img alt="display_pattern-microbit1" src="images/display_pattern-microbit1.png" width="600">
 
 つまりこのブロックの 1 や 0 を変更すれば、自分で絵を作れます。
 
@@ -26,13 +26,12 @@
 ![create_list_1](images/create_list_1.png)
 ![create_list_2](images/create_list_2.png)
 
-表示されたリストの左下にある「＋」マークを5回押します。押しすぎたら「×」マークで消せます。
+1. 表示されたリストの左下にある「＋」マークを5回押します（押しすぎたら「×」マークで消せます）。
+2. 考えたドット絵を基に、点灯させる場所は1、消灯させる場所は0としてリストに数字を入れます。
 
-<img alt="create_list_3" src="images/create_list_3.png" align="middle"> ==> 
-<img alt="create_list_4" src="images/create_list_4.png" align="middle"> ==> 
+<img alt="create_list_3" src="images/create_list_3.png" align="middle"> =(1)=> 
+<img alt="create_list_4" src="images/create_list_4.png" align="middle"> =(2)=> 
 <img alt="create_list_5" src="images/create_list_5.png" align="middle">
-
-考えたドット絵を基に、点灯させる場所は1、消灯させる場所は0としてリストに数字を入れます。
 
 作ったリストを「パターン (...) を表示する」ブロックの数字のところに入れます。
 
