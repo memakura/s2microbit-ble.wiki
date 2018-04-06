@@ -28,16 +28,16 @@
 
 表示されたリストの左下にある「＋」マークを5回押します。押しすぎたら「×」マークで消せます。
 
-![create_list_3](images/create_list_3.png) ==> 
-![create_list_4](images/create_list_4.png) ==> 
-![create_list_5](images/create_list_5.png)
+<img alt="create_list_3" src="images/create_list_3.png" vertical-align="center"> ==> 
+<img alt="create_list_4" src="images/create_list_4.png" vertical-align="center"> ==> 
+<img alt="create_list_5" src="images/create_list_5.png" vertical-align="center">
 
 考えたドット絵を基に、点灯させる場所は1、消灯させる場所は0としてリストに数字を入れます。
 
 作ったリストを「パターン (...) を表示する」ブロックの数字のところに入れます。
 
-![pattern-list_1](images/pattern-list_1.png)
-![display_pattern-list_1](images/display_pattern-list_1.png)
+<img alt="pattern-list_1" src="images/pattern-list_1.png" vertical-align="center"> ==>
+<img alt="display_pattern-list_1" src=images/display_pattern-list_1.png" vertical-align="center">
 
 これで数字をそのまま並べるよりすっきりしました。
 
