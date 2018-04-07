@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.0/jquery.min.js"></script>
+<!-- http://ponk.jp/jquery/basic/dot_editor -->
+<title>ドット絵エディタ</title>
+<script>
+$(function() {
+  var pushed = false;
+  var color = '';
+
+  var row = '<tr>';
+  for (i = 0; i < 5; i++) row += '<td>&nbsp;</td>';
+  row += '</tr>';
+
+  for (i = 0; i < 5; i++) $('#canvas').append(row);
+
+});
+</script>
+<style>
+table {
+  border-collapse: collapse;
+  margin-bottom: 8px;
+}
+td {
+  border: 1px solid gray;
+  width: 8px;
+  line-height: 8px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<table id="canvas"></table>
+<table id="palette"></table>
+</body>
+</html>
