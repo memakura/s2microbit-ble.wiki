@@ -3,25 +3,104 @@
 <head>
 <meta charset="utf-8">
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.0/jquery.min.js"></script>
-<!-- http://ponk.jp/jquery/basic/dot_editor -->
-<title>ドット絵エディタ</title>
+<title>LED-image visualizer</title>
 <script>
+
+// LED matrix patterns
+const LED_PATTERNS = [
+  {name: 'HAPPY', value: [0b00000, 0b01010, 0b00000, 0b10001, 0b01110]},
+  {name: 'SAD',   value: [0b00000, 0b01010, 0b00000, 0b01110, 0b10001]},
+  {name: 'ANGRY', value: [0b10001, 0b01010, 0b00000, 0b11111, 0b10101]},
+  {name: 'SMILE', value: [0b00000, 0b00000, 0b00000, 0b10001, 0b01110]},
+  {name: 'HEART', value: [0b01010, 0b11111, 0b11111, 0b01110, 0b00100]},
+  {name: 'CONFUSED', value: [0b00000, 0b01010, 0b00000, 0b01010, 0b10101]},
+  {name: 'ASLEEP', value: [0b00000, 0b11011, 0b00000, 0b01110, 0b00000]},
+  {name: 'SURPRISED', value: [0b01010, 0b00000, 0b00100, 0b01010, 0b00100]},
+  {name: 'SILLY', value: [0b10001, 0b00000, 0b11111, 0b00011, 0b00011]},
+  {name: 'FABULOUS', value: [0b11111, 0b11011, 0b00000, 0b01010, 0b01110]},
+  {name: 'MEH', value: [0b01010, 0b00000, 0b00010, 0b00100, 0b01000]},
+  {name: 'YES', value: [0b00000, 0b00001, 0b00010, 0b10100, 0b01000]},
+  {name: 'NO', value: [0b10001, 0b01010, 0b00100, 0b01010, 0b10001]},
+  {name: 'TRIANGLE', value: [0b00000, 0b00100, 0b01010, 0b11111, 0b00000]},
+  {name: 'DIAMOND', value: [0b00100, 0b01010, 0b10001, 0b01010, 0b00100]},
+  {name: 'DIAMOND_SMALL', value: [0b00000, 0b00100, 0b01010, 0b00100, 0b00000]},
+  {name: 'SQUARE', value: [0b11111, 0b10001, 0b10001, 0b10001, 0b11111]},
+  {name: 'SQUARE_SMALL', value: [0b00000, 0b01110, 0b01010, 0b01110, 0b00000]},
+  {name: 'TARGET', value: [0b00100, 0b01110, 0b11011, 0b01110, 0b00100]},
+  {name: 'STICKFIGURE', value: [0b00100, 0b11111, 0b00100, 0b01010, 0b10001]},
+  {name: 'RABBIT', value: [0b10100, 0b10100, 0b11110, 0b11010, 0b11110]},
+  {name: 'COW', value: [0b10001, 0b10001, 0b11111, 0b01110, 0b00100]},
+  {name: 'ROLLERSKATE', value: [0b00011, 0b00011, 0b11111, 0b11111, 0b01010]},
+  {name: 'HOUSE', value: [0b00100, 0b01110, 0b11111, 0b01110, 0b01010]},
+  {name: 'SNAKE', value: [0b11000, 0b11011, 0b01010, 0b01110, 0b00000]},
+  {name: 'ARROW_N', value: [0b00100, 0b01110, 0b10101, 0b00100, 0b00100]},
+  {name: 'ARROW_NE', value: [0b00111, 0b00011, 0b00101, 0b01000, 0b10000]},
+  {name: 'ARROW_E', value: [0b00100, 0b00010, 0b11111, 0b00010, 0b00100]},
+  {name: 'ARROW_SE', value: [0b10000, 0b01000, 0b00101, 0b00011, 0b00111]},
+  {name: 'ARROW_S', value: [0b00100, 0b00100, 0b10101, 0b01110, 0b00100]},
+  {name: 'ARROW_SW', value: [0b00001, 0b00010, 0b10100, 0b11000, 0b11100]},
+  {name: 'ARROW_W', value: [0b00100, 0b01000, 0b11111, 0b01000, 0b00100]},
+  {name: 'ARROW_NW', value: [0b11100, 0b11000, 0b10100, 0b00010, 0b00001]},
+  {name: 'HEART_SMALL', value: [0b000000, 0b01010, 0b01110, 0b00100, 0b00000]},
+  {name: 'TRIANGLE_LEFT', value: [0b10000, 0b11000, 0b10100, 0b10010, 0b11111]},
+  {name: 'CHESSBOARD', value: [0b01010, 0b10101, 0b01010, 0b10101, 0b01010]},
+  {name: 'PITCHFORK', value: [0b10101, 0b10101, 0b11111, 0b00100, 0b00100]},
+  {name: 'XMAS', value: [0b00100, 0b01110, 0b00100, 0b01110, 0b11111]},
+  {name: 'TSHIRT', value: [0b11011, 0b11111, 0b01110, 0b01110, 0b01110]},
+  {name: 'SWORD', value: [0b00100, 0b00100, 0b00100, 0b01110, 0b00100]},
+  {name: 'UMBRELLA', value: [0b01110, 0b11111, 0b00100, 0b10100, 0b01100]},
+  {name: 'DUCK', value: [0b01100, 0b11100, 0b01111, 0b01110, 0b00000]},
+  {name: 'TORTOISE', value: [0b00000, 0b01110, 0b11111, 0b01010, 0b00000]},
+  {name: 'BUTTERFLY', value: [0b11011, 0b11111, 0b00100, 0b11111, 0b11011]},
+  {name: 'GIRAFFE', value: [0b11000, 0b01000, 0b01000, 0b01110, 0b01010]},
+  {name: 'SKULL', value: [0b01110, 0b10101, 0b11111, 0b01110, 0b01110]},
+  {name: 'MUSIC_CROTCHET', value: [0b00100, 0b00100, 0b00100, 0b11100, 0b11100]},
+  {name: 'MUSIC_QUAVER', value: [0b00100, 0b00110, 0b00101, 0b11100, 0b11100]},
+  {name: 'MUSIC_QUAVERS', value: [0b01111, 0b01001, 0b01001, 0b11011, 0b11011]},
+  {name: 'SCISSORS', value: [0b11001, 0b11010, 0b00100, 0b11010, 0b11001]},
+  {name: 'PACMAN', value: [0b01111, 0b11010, 0b11100, 0b11000, 0b01111]},
+  {name: 'GHOST', value: [0b01110, 0b10101, 0b11111, 0b11111, 0b10101]}
+];
+
+
 $(function() {
-  var pushed = false;
-  var color = '';
-
-  var row = '<tr>';
-  for (i = 0; i < 5; i++) row += '<td>&nbsp;</td>';
-  row += '</tr>';
-
-  for (i = 0; i < 5; i++) $('#canvas').append(row);
-
+  var color = '#f60';
+  console.log('pattern length: ', LED_PATTERNS.length);
+  for (p = 0; p < LED_PATTERNS.length; p++) {        
+    var tbl = '<div class="led-pattern">';
+    tbl += '#' + ('00' + (p + 1)).slice(-2) + '<br>';
+    tbl += '<table>';
+    for (i = 0; i < 5; i++) {      
+      tbl += '<tr>';
+      for (j = 0; j < 5; j++) {
+        if ((LED_PATTERNS[p].value[i] >> (4-j)) & 0x01) {
+          tbl += '<td bgcolor="' + color + '">&nbsp;</td>';
+          console.log('(%d, %d) = 1', i, j);
+        } else {
+          tbl += '<td>&nbsp;</td>';
+          console.log('(%d, %d) = 0', i, j);
+        }
+      }
+      tbl += '</tr>';
+    }
+    tbl += '</table>';
+    tbl += '</div>\n';
+    $('#canvas').append(tbl);
+  }
 });
 </script>
 <style>
+#canvas {
+  display: flex;
+  flex-wrap: wrap;
+}
+.led-pattern {
+  margin-bottom: 8px;
+}
 table {
   border-collapse: collapse;
-  margin-bottom: 8px;
+  margin: 4px;
+  float: left;
 }
 td {
   border: 1px solid gray;
@@ -32,7 +111,6 @@ td {
 </style>
 </head>
 <body>
-<table id="canvas"></table>
-<table id="palette"></table>
+<div id="canvas"></div>
 </body>
 </html>
