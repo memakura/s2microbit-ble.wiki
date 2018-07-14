@@ -1,1 +1,1 @@
-Welcome to the s2microbit-ble wiki!
+右のメニューから選んでね！ 
